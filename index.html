@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="styles.css" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Task manager</title>
+	</head>
+	<body>
+		<header class="header">
+			<img src="images/planning.png" alt="TaskLogo" class="TaskLogo" />
+			<h1 class="inline-header">Task manager</h1>
+			<nav class="inline-header-nav">
+				<a href="#New-task">Новая задача</a>
+				<a href="#Tasks">Мои задачи</a>
+				<a href="about.html">О проекте</a>
+			</nav>
+		</header>
+
+		<main class="container">
+			<div class="New-task">
+				<h2>Новая задача</h2>
+
+				<form id="New-task-form">
+					<div class="form-lane">
+						<label
+							>Задача
+							<input id="New-task-title" placeholder="Что нужно сделать?" />
+						</label>
+					</div>
+
+					<div class="form-lane">
+						<label
+							>Приоритет
+							<datalist id="new-task-priority">
+								<option value="Обычный">Обычный</option>
+								<option value="Средний">Средний</option>
+								<option value="Высокий">Высокий</option>
+							</datalist>
+							<input
+								list="new-task-priority"
+								id="new-task-priority"
+								placeholder="Приоритет?"
+							/>
+						</label>
+					</div>
+
+					<div class="form-lane">
+						<label
+							>Срок
+							<input type="date" id="NewTask" placeholder="Срок?" />
+						</label>
+					</div>
+
+					<button class="button">Создать</button>
+				</form>
+			</div>
+
+			<div class="Tasks">
+				<h2>Мои задачи</h2>
+				<button>Все</button>
+				<button>Активные</button>
+				<button>Выполненные</button>
+
+				<ul class="Tasks-list">
+					<li>
+						<input type="checkbox" checked />
+						Сходить на пару к 8:30 в субботу Высокий
+					</li>
+
+					<li>
+						<input type="checkbox" />
+						Купить хлеб Обычный
+					</li>
+
+					<li>
+						<input type="checkbox" />
+						Позвонить степану Высокий
+					</li>
+				</ul>
+
+				<p>Осталось задач: 2</p>
+			</div>
+		</main>
+
+		<footer>
+			<p class="FooterText">2026 Task Manager</p>
+			<a href="developer.mozilla.org">MDN</a>
+		</footer>
+	</body>
+</html>
