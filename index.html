@@ -1,98 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" href="styles.css" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
-			rel="stylesheet"
-		/>
-		<title>Task manager</title>
-	</head>
-	<body>
-		<header class="header">
-			<img src="images/planning.png" alt="TaskLogo" class="TaskLogo" />
-			<h1 class="inline-header">Task manager</h1>
-			<nav class="inline-header-nav">
-				<a href="#New-task">Новая задача</a>
-				<a href="#Tasks">Мои задачи</a>
-				<a href="about.html">О проекте</a>
-			</nav>
-		</header>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <title>Task manager</title>
+  </head>
+  <body>
+    <header class="header">
+      <img src="images/planning.png" alt="TaskLogo" class="TaskLogo" />
+      <h1 class="h2">Task manager</h1>
+      <nav class="">
+        <a href="#New-task">Новая задача</a>
+        <a href="#Tasks">Мои задачи</a>
+        <a href="about.html">О проекте</a>
+      </nav>
+    </header>
 
-		<main class="container">
-			<div class="New-task">
-				<h2>Новая задача</h2>
+    <main class="container">
+      <div class="card">
+        <h2>Новая задача</h2>
 
-				<form id="New-task-form">
-					<div class="form-lane">
-						<label
-							>Задача
-							<input id="New-task-title" placeholder="Что нужно сделать?" />
-						</label>
-					</div>
+        <form id="task-form">
+          <label
+            >Задача
+            <input id="New-task-title" placeholder="Что нужно сделать?" />
+          </label>
 
-					<div class="form-lane">
-						<label
-							>Приоритет
-							<datalist id="new-task-priority">
-								<option value="Обычный">Обычный</option>
-								<option value="Средний">Средний</option>
-								<option value="Высокий">Высокий</option>
-							</datalist>
-							<input
-								list="new-task-priority"
-								id="new-task-priority"
-								placeholder="Приоритет?"
-							/>
-						</label>
-					</div>
+          <label
+            >Приоритет
+            <datalist id="new-task-priority">
+              <option value="Обычный">Обычный</option>
+              <option value="Средний">Средний</option>
+              <option value="Высокий">Высокий</option>
+            </datalist>
+            <input
+              list="new-task-priority"
+              id="new-task-priority"
+              placeholder="Приоритет?"
+            />
+          </label>
 
-					<div class="form-lane">
-						<label
-							>Срок
-							<input type="date" id="NewTask" placeholder="Срок?" />
-						</label>
-					</div>
+          <div class="form-lane">
+            <label
+              >Срок
+              <input type="date" id="NewTask" placeholder="Срок?" />
+            </label>
+          </div>
+          <button class="btnPrimary">Создать</button>
+        </form>
+      </div>
 
-					<button class="button">Создать</button>
-				</form>
-			</div>
+      <div class="card">
+        <h2>Мои задачи</h2>
+        <div class="btnGroup">
+          <button class="btnPrimary is-active" type="button">Все</button>
+          <button class="btnPrimary">Активные</button>
+          <button class="btnPrimary">Выполненные</button>
+        </div>
 
-			<div class="Tasks">
-				<h2>Мои задачи</h2>
-				<button>Все</button>
-				<button>Активные</button>
-				<button>Выполненные</button>
+        <ul class="Tasks-list">
+          <li>
+            <input type="checkbox" checked />
+            Сходить на пару к 8:30 в субботу
+            <div class="lvlCard medium">Средний</div>
+          </li>
 
-				<ul class="Tasks-list">
-					<li>
-						<input type="checkbox" checked />
-						Сходить на пару к 8:30 в субботу Высокий
-					</li>
+          <li>
+            <input type="checkbox" />
+            Купить хлеб
+            <div class="lvlCard low">Обычный</div>
+          </li>
 
-					<li>
-						<input type="checkbox" />
-						Купить хлеб Обычный
-					</li>
+          <li>
+            <input type="checkbox" />
+            Позвонить степану
+            <div class="lvlCard high">Высокий</div>
+          </li>
+        </ul>
 
-					<li>
-						<input type="checkbox" />
-						Позвонить степану Высокий
-					</li>
-				</ul>
+        <p>Осталось задач: 2</p>
+      </div>
+    </main>
 
-				<p>Осталось задач: 2</p>
-			</div>
-		</main>
-
-		<footer>
-			<p class="FooterText">2026 Task Manager</p>
-			<a href="developer.mozilla.org">MDN</a>
-		</footer>
-	</body>
+    <footer class="footer">
+      <p>2026 Task Manager</p>
+      <a href="developer.mozilla.org">MDN</a>
+    </footer>
+  </body>
 </html>

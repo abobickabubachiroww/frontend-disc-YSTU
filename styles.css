@@ -1,89 +1,272 @@
-* {
-	white-space: nowrap;
-	font-family: 'Roboto', sans-serif;
-	margin: 0 auto;
-	text-decoration: none;
+:root {
+  --primary: #2563eb;
+  --secondary: #0d9488;
+  --accent: #8b5cf6;
+
+  --dark: #172b4d;
+  --muted: #555555;
+  --white: #f5f7fa;
+
+  --positive: #16a34a;
+  --negative: #dc2626;
+  --info: #0891b2;
+  --warning: #d97706;
+
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --font: Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--dark);
 }
 
 a {
-	color: black;
-	margin-right: 20px;
+  text-decoration: none !important;
+  color: var(--white) !important;
+  padding-right: 2em;
 }
 
+/* Шапка сайта */
 .header {
-	padding: 15px;
-	background-color: rgb(252, 170, 170);
+  background-color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  color: var(--white);
 }
 
-.inline-header,
-.inline-header-nav {
-	display: inline-block;
-}
-
-.container {
-	width: 700 px;
-}
-
-h1 {
-	margin: 10px;
-	font-size: 50px;
-}
-h2 {
-	margin: 10px;
-	font-size: 35px;
-}
-
-h3 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-size: 25px;
-}
-
-p {
-	font-size: 25px;
-}
-label {
-	font-size: 25px;
-}
-li {
-	font-size: 25px;
-}
-
-.button {
-	margin-top: 20px;
-	margin-bottom: 20px;
-}
-
+/* Логотип: инверсия цвета, чтобы белая иконка была на тёмном фоне */
 .TaskLogo {
-	height: 50px;
-	width: 50px;
+  filter: invert(1);
+  height: 1.6em;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
+/* Основной контейнер: карточки в колонку */
+.container {
+  margin: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Карточка */
+.card {
+  padding: 24px;
+
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+/* Заголовки внутри карточек */
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Форма "Новая задача" */
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Подписи полей формы */
+#task-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95em;
+}
+
+/* Поля ввода */
+#task-form input {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 1em;
+  color: var(--dark);
+  background-color: var(--white);
+  outline: none;
+}
+
+#task-form input::placeholder {
+  color: var(--muted);
+}
+
+/* Фокус только при клавиатурной навигации */
+#task-form input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+}
+
+/* Горизонтальная полоса внутри формы (срок)  */
+.form-lane {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* Базовые стили для всех кнопок */
+button {
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 1em;
+  padding: 10px 16px;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5);
+}
+
+/* Основная кнопка */
+.btnPrimary {
+  width: 10em;
+  background-color: var(--dark);
+  border-radius: var(--radius);
+  border: none;
+  color: var(--white);
+}
+
+.btnPrimary:hover {
+  background-color: var(--accent);
+}
+
+.btnPrimary:active {
+  background-color: var(--secondary);
+}
+
+/* Активная кнопка-фильтр (выбранное состояние) */
+.btnPrimary.is-active {
+  background-color: var(--white);
+  color: var(--dark);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.btnPrimary.is-active:hover {
+  background-color: var(--white);
+  color: var(--dark);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* Если is-active стоит без btnPrimary — тоже стилизуем */
+.is-active {
+  width: 10em;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  border: none;
+  color: var(--dark);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.is-active:hover {
+  background-color: var(--white);
+  color: var(--dark);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* Группа кнопок-фильтров */
+.btnGroup {
+  display: flex;
+  gap: 12px;
+}
+
+/* Список задач */
 .Tasks-list {
-	display: flexbox;
-	margin-top: 20px;
-	margin-bottom: 20px;
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lvlCard {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 0.8em;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--white);
+  background-color: var(--muted);
 }
 
-.two-coloumn {
-	display: inline-block;
-	width: 10%;
+.lvlCard.high {
+  background-color: var(--negative);
 }
 
-.AccessImg {
-	height: 200px;
-	width: 200px;
+.lvlCard.medium {
+  background-color: var(--warning);
 }
 
-footer {
-	padding: 25px;
+.lvlCard.low {
+  background-color: var(--positive);
+}
+/* Элемент списка задач */
+.Tasks-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  color: var(--dark);
+  box-shadow: var(--shadow);
 }
 
-.FooterText {
-	font-size: 20px;
-	color: rgb(122, 122, 122);
+/* Чекбокс задачи */
+.Tasks-list li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-footer a {
-	color: rgb(122, 122, 122);
+/* Выполненная задача: приглушение и зачёркивание */
+.Tasks-list li:has(input:checked) {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Счётчик оставшихся задач */
+.card > p {
+  color: var(--white);
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+
+/* Футер */
+.footer {
+  background-color: var(--muted);
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: var(--white);
+  padding: 2em;
+  text-align: center;
+}
+
+.footer a:hover {
+  color: var(--primary) !important;
 }
