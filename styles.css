@@ -1,272 +1,324 @@
 :root {
-  --primary: #2563eb;
-  --secondary: #0d9488;
-  --accent: #8b5cf6;
+	--primary: #2563eb;
+	--secondary: #0d9488;
+	--accent: #8b5cf6;
 
-  --dark: #172b4d;
-  --muted: #555555;
-  --white: #f5f7fa;
+	--dark: #172b4d;
+	--muted: #555555;
+	--white: #f5f7fa;
 
-  --positive: #16a34a;
-  --negative: #dc2626;
-  --info: #0891b2;
-  --warning: #d97706;
+	--positive: #16a34a;
+	--negative: #dc2626;
+	--info: #0891b2;
+	--warning: #d97706;
 
-  --radius: 12px;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --font: Arial, Helvetica, sans-serif;
+	--radius: 12px;
+	--shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	--font: Arial, Helvetica, sans-serif;
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: var(--font);
-  color: var(--dark);
+	margin: 0;
+	font-family: var(--font);
+	color: var(--dark);
 }
 
 a {
-  text-decoration: none !important;
-  color: var(--white) !important;
-  padding-right: 2em;
+	text-decoration: none !important;
+	color: var(--white) !important;
+	padding-right: 2em;
 }
 
 /* Шапка сайта */
 .header {
-  background-color: var(--dark);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px;
-  color: var(--white);
+	background-color: var(--dark);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px;
+	color: var(--white);
 }
 
 /* Логотип: инверсия цвета, чтобы белая иконка была на тёмном фоне */
 .TaskLogo {
-  filter: invert(1);
-  height: 1.6em;
-  width: auto;
-  display: block;
-  object-fit: contain;
+	filter: invert(1);
+	height: 1.6em;
+	width: auto;
+	display: block;
+	object-fit: contain;
 }
 
 /* Основной контейнер: карточки в колонку */
 .container {
-  margin: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+	margin: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
 }
 
 /* Карточка */
 .card {
-  padding: 24px;
+	padding: 24px;
 
-  box-shadow: var(--shadow);
-  border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	border-radius: var(--radius);
 }
 
 /* Заголовки внутри карточек */
 .card h2 {
-  margin-top: 0;
-  margin-bottom: 16px;
+	margin-top: 0;
+	margin-bottom: 16px;
 }
 
 /* Форма "Новая задача" */
 #task-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 
 /* Подписи полей формы */
 #task-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.95em;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.95em;
 }
 
 /* Поля ввода */
 #task-form input {
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-family: var(--font);
-  font-size: 1em;
-  color: var(--dark);
-  background-color: var(--white);
-  outline: none;
+	padding: 10px 12px;
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+	font-family: var(--font);
+	font-size: 1em;
+	color: var(--dark);
+	background-color: var(--white);
+	outline: none;
 }
 
 #task-form input::placeholder {
-  color: var(--muted);
+	color: var(--muted);
 }
 
 /* Фокус только при клавиатурной навигации */
 #task-form input:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
 }
 
 /* Горизонтальная полоса внутри формы (срок)  */
 .form-lane {
-  display: flex;
-  gap: 12px;
-  align-items: flex-end;
+	display: flex;
+	gap: 12px;
+	align-items: flex-end;
 }
 
 /* Базовые стили для всех кнопок */
 button {
-  cursor: pointer;
-  font-family: var(--font);
-  font-size: 1em;
-  padding: 10px 16px;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+	cursor: pointer;
+	font-family: var(--font);
+	font-size: 1em;
+	padding: 10px 16px;
+	transition:
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
 button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5);
 }
 
 /* Основная кнопка */
 .btnPrimary {
-  width: 10em;
-  background-color: var(--dark);
-  border-radius: var(--radius);
-  border: none;
-  color: var(--white);
+	width: 10em;
+	background-color: var(--dark);
+	border-radius: var(--radius);
+	border: none;
+	color: var(--white);
 }
 
 .btnPrimary:hover {
-  background-color: var(--accent);
+	background-color: var(--accent);
 }
 
 .btnPrimary:active {
-  background-color: var(--secondary);
+	background-color: var(--secondary);
 }
 
 /* Активная кнопка-фильтр (выбранное состояние) */
 .btnPrimary.is-active {
-  background-color: var(--white);
-  color: var(--dark);
-  font-weight: 600;
-  box-shadow: 0 0 0 2px var(--accent);
+	background-color: var(--white);
+	color: var(--dark);
+	font-weight: 600;
+	box-shadow: 0 0 0 2px var(--accent);
 }
 
 .btnPrimary.is-active:hover {
-  background-color: var(--white);
-  color: var(--dark);
-  box-shadow: 0 0 0 3px var(--accent);
-}
-
-/* Если is-active стоит без btnPrimary — тоже стилизуем */
-.is-active {
-  width: 10em;
-  background-color: var(--white);
-  border-radius: var(--radius);
-  border: none;
-  color: var(--dark);
-  font-weight: 600;
-  box-shadow: 0 0 0 2px var(--accent);
+	background-color: var(--white);
+	color: var(--dark);
+	box-shadow: 0 0 0 3px var(--accent);
 }
 
 .is-active:hover {
-  background-color: var(--white);
-  color: var(--dark);
-  box-shadow: 0 0 0 3px var(--accent);
+	background-color: var(--white);
+	color: var(--dark);
+	box-shadow: 0 0 0 3px var(--accent);
 }
 
 /* Группа кнопок-фильтров */
 .btnGroup {
-  display: flex;
-  gap: 12px;
+	display: flex;
+	gap: 12px;
 }
 
 /* Список задач */
 .Tasks-list {
-  list-style: none;
-  margin: 16px 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+	list-style: none;
+	margin: 16px 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
 .lvlCard {
-  margin-left: auto;
-  padding: 4px 10px;
-  border-radius: var(--radius);
-  font-size: 0.8em;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--white);
-  background-color: var(--muted);
+	margin-left: auto;
+	padding: 4px 10px;
+	border-radius: var(--radius);
+	font-size: 0.8em;
+	font-weight: 600;
+	white-space: nowrap;
+	color: var(--white);
+	background-color: var(--muted);
 }
 
 .lvlCard.high {
-  background-color: var(--negative);
+	background-color: var(--negative);
 }
 
 .lvlCard.medium {
-  background-color: var(--warning);
+	background-color: var(--warning);
 }
 
 .lvlCard.low {
-  background-color: var(--positive);
+	background-color: var(--positive);
 }
 /* Элемент списка задач */
 .Tasks-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background-color: var(--white);
-  border-radius: var(--radius);
-  color: var(--dark);
-  box-shadow: var(--shadow);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	background-color: var(--white);
+	border-radius: var(--radius);
+	color: var(--dark);
+	box-shadow: var(--shadow);
 }
 
 /* Чекбокс задачи */
-.Tasks-list li input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--secondary);
-  cursor: pointer;
-  flex-shrink: 0;
+.Tasks-list li input[type='checkbox'] {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--secondary);
+	cursor: pointer;
+	flex-shrink: 0;
 }
 
 /* Выполненная задача: приглушение и зачёркивание */
 .Tasks-list li:has(input:checked) {
-  opacity: 0.6;
-  text-decoration: line-through;
-}
-
-/* Счётчик оставшихся задач */
-.card > p {
-  color: var(--white);
-  font-weight: 600;
-  margin: 8px 0 0;
+	opacity: 0.6;
+	text-decoration: line-through;
 }
 
 /* Футер */
 .footer {
-  background-color: var(--muted);
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  color: var(--white);
-  padding: 2em;
-  text-align: center;
+	background-color: var(--muted);
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	color: var(--white);
+	padding: 2em;
+	text-align: center;
 }
 
 .footer a:hover {
-  color: var(--primary) !important;
+	color: var(--primary) !important;
+}
+
+/* Страница «О проекте» */
+.about-img {
+	max-height: 2em;
+	width: auto;
+	display: block;
+	object-fit: contain;
+}
+.card:has(.about-img) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 12px;
+}
+
+.card:has(.about-img) h2 {
+	margin-bottom: 0;
+}
+
+.card:has(.about-img) .about-img {
+	margin: 0;
+}
+
+.card:has(.about-img) p {
+	margin: 0;
+}
+
+.card .about-text {
+	margin: 0 0 8px;
+	color: var(--muted);
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+.about-list {
+	margin: 0;
+	padding-left: 1.1em;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.about-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.about-grid h2 {
+	flex-basis: 100%;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.two-coloumn {
+	flex: 1 1 220px;
+}
+
+.two-coloumn h3 {
+	margin: 0 0 8px;
+	font-size: 0.95em;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--secondary);
 }
